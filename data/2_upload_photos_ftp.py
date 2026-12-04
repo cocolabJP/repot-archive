@@ -337,16 +337,20 @@ def main(argv=None):
         print("FTPサーバーに接続しています…", flush=True)
         with ftp_session(config) as ftp:
             print("接続しました。公開先の既存ファイルを確認します。", flush=True)
-            upload_batches(ftp, batches, config, args.verbose)
+            uploaded, _ = upload_batches(ftp, batches, config, args.verbose)
+        status = "アップロード完了" if uploaded else "アップロード完了（全件スキップ）"
+        print(status, flush=True)
         return 0
     except KeyboardInterrupt:
-        print("中断しました。送信済みの画像はサーバーに残ります。", file=sys.stderr)
+        status = "アップロード未完了（中断）" if args.send else "中断しました"
+        print(f"{status}。送信済みの画像はサーバーに残ります。", file=sys.stderr)
         return 130
     except (ValueError, RuntimeError, *ftplib.all_errors) as error:
         message = str(error)
         if config and config.password:
             message = message.replace(config.password, "***")
-        print(f"実行失敗: {message}", file=sys.stderr)
+        status = "アップロード未完了" if args.send else "実行失敗"
+        print(f"{status}: {message}", file=sys.stderr)
         return 1
 
 
