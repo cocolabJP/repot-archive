@@ -13,3 +13,6 @@
 805,-1,sawanoNaramachiJikken,さわのならまち実験,default,40,50,20,50,0,-25
 -1,20,event,イベント,default,40,50,20,50,0,-25
 -1,9,station,駅,default,40,50,20,50,0,-25
+-1,195,expo2025,万博,default,40,50,20,50,0,-25
+-1,10,publicTransportation,公共交通機関,default,40,50,20,50,0,-25
+-1,25,ocean,海,default,40,50,20,50,0,-25
